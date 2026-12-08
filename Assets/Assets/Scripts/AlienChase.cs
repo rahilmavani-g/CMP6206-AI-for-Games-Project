@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public class AlienChase : MonoBehaviour
 {
     //Enum + switch
-    enum AlienState { Patrol, Chase, Search }
+    enum AlienState { Patrol, Chase, Search, Investigate }
     AlienState state = AlienState.Patrol;
 
     //variables
@@ -38,6 +38,17 @@ public class AlienChase : MonoBehaviour
     //Animator
     public Animator animator;
 
+    //ref to player
+    public PlayerMove playerNoise;
+    bool canHear;
+    Vector3 lastHeardPosition;
+
+    //Hearing vars
+    AlienState previousState;
+    public float investigateSpeed = 3f;
+    public float investigateTime = 3f;
+    float investigateTimer;
+
     private void Start()
     {
         lastKnownPosition = transform.position;
@@ -53,22 +64,31 @@ public class AlienChase : MonoBehaviour
             lastKnownPosition = player.position;
         }
 
+        canHear = CanHearPlayer();
+
+        if (canHear)
+        {
+            lastHeardPosition = player.position;
+        }
+
+        //if (canHear) Debug.Log("Alien heard something!");
+
         switch (state)
         {
             //Patrol between points
             case AlienState.Patrol:
 
-                animator.SetFloat("Speed", 0.5f);     
+                animator.SetFloat("Speed", 0.5f);
                 animator.SetBool("Searching", false);
 
-                bool patrolArrived =  MoveTo(patrolPoints[patrolIndex].position, patrolSpeed);
+                bool patrolArrived = MoveTo(patrolPoints[patrolIndex].position, patrolSpeed);
 
                 if (patrolArrived)
                 {
                     patrolIndex++;
                 }
 
-                if(patrolIndex == patrolPoints.Length)
+                if (patrolIndex == patrolPoints.Length)
                 {
                     patrolIndex = 0;
                 }
@@ -77,9 +97,17 @@ public class AlienChase : MonoBehaviour
                 {
                     state = AlienState.Chase;
                 }
+
+                if (canHear && !canSee)
+                {
+                    previousState = state;
+                    investigateTimer = investigateTime;
+                    state = AlienState.Investigate;
+                }
+
                 break;
 
-                //Chase the player
+            //Chase the player
             case AlienState.Chase:
 
                 animator.SetBool("Searching", false);
@@ -103,7 +131,7 @@ public class AlienChase : MonoBehaviour
 
                 break;
 
-                //Search by rotating
+            //Search by rotating
             case AlienState.Search:
 
                 animator.SetFloat("Speed", 0.0f);
@@ -111,22 +139,58 @@ public class AlienChase : MonoBehaviour
 
                 searchTimer -= Time.deltaTime;
                 transform.Rotate(0, 90f * Time.deltaTime, 0);
-                if(canSee)
+                if (canSee)
                 {
                     state = AlienState.Chase;
                 }
                 else
                 {
-                    if(searchTimer <= 0)
+                    if (searchTimer <= 0)
                     {
                         state = AlienState.Patrol;
                     }
                 }
-                break;
-        }
 
-        //Logs
-       //Debug.Log(state);
+                if (canHear && !canSee)
+                {
+                    previousState = state;
+                    investigateTimer = investigateTime;
+                    state = AlienState.Investigate;
+                }
+
+                break;
+       
+
+        case AlienState.Investigate:
+
+            animator.SetBool("Searching", false);
+            animator.SetFloat("Speed", 1f);
+
+            bool reachedNoise = MoveTo(lastHeardPosition, investigateSpeed);
+
+            if (reachedNoise)
+            {
+                // look around while the timer runs down
+                animator.SetFloat("Speed", 0f);
+                animator.SetBool("Searching", true);
+                transform.Rotate(0, 90f * Time.deltaTime, 0);
+                investigateTimer -= Time.deltaTime;
+
+                if (investigateTimer <= 0)
+                {
+                    state = previousState;
+                }
+            }
+
+            if (canSee)
+            {
+                state = AlienState.Chase;
+            }
+            break;
+
+            //Logs
+            //Debug.Log(state);
+        }
     }
 
     //Walk to target along the A* path (with raycast smoothing)
@@ -203,6 +267,19 @@ public class AlienChase : MonoBehaviour
         }
 
         return true;
+    }
+
+    bool CanHearPlayer()
+    {
+        Vector3 toPlayer = player.position - transform.position;
+        toPlayer.y = 0;
+        float distance = toPlayer.magnitude;
+
+        if (distance <= playerNoise.noiseRadius)
+        {
+            return true;
+        }
+        return false;
     }
 
     //Drawing gizmos

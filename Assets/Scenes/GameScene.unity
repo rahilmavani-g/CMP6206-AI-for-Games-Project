@@ -3964,6 +3964,9 @@ MonoBehaviour:
     m_Bits: 8
   bodyRadius: 0.9
   animator: {fileID: 152008350}
+  playerNoise: {fileID: 1656256305}
+  investigateSpeed: 3
+  investigateTime: 3
 --- !u!1 &831250192 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100002, guid: e3e0b82ae5674414297f51b15d993235, type: 3}
@@ -8348,7 +8351,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04503f1c1d75ccf45b5694d607523833, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
-  speed: 5
+  walkSpeed: 5
+  runSpeed: 8
+  walkNoise: 7
+  runNoise: 15
+  noiseRadius: 0
 --- !u!1001 &1658155860
 PrefabInstance:
   m_ObjectHideFlags: 0
