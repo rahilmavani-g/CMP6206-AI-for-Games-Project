@@ -5,10 +5,13 @@ public class Pathfinding : MonoBehaviour
 {
     public NavGrid grid;
 
-    public Transform seeker;   // where the path starts (the Alien)
-    public Transform target;   // where it's going (the Player)
+    // where the path starts (the Alien)
+    public Transform seeker;
+    // where it's going (the Player)
+    public Transform target;
 
-    List<Node> path;           // the latest path A* found
+    // the latest path A* found
+    List<Node> path;
 
     float GetDistance(Node a, Node b)
     {
@@ -36,6 +39,8 @@ public class Pathfinding : MonoBehaviour
     {
         Node startNode = grid.NodeFromWorldPoint(startPos);
         Node targetNode = grid.NodeFromWorldPoint(targetPos);
+
+        if (!targetNode.walkable) return null;
 
         //found, but not checked
         List<Node> openSet = new List<Node>();
