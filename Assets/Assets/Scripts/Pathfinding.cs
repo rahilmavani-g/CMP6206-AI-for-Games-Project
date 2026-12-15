@@ -40,7 +40,9 @@ public class Pathfinding : MonoBehaviour
         Node startNode = grid.NodeFromWorldPoint(startPos);
         Node targetNode = grid.NodeFromWorldPoint(targetPos);
 
-        if (!targetNode.walkable) return null;
+        startNode = grid.ClosestWalkableNode(startNode);
+        targetNode = grid.ClosestWalkableNode(targetNode);
+        if (startNode == null || targetNode == null) return null;
 
         //found, but not checked
         List<Node> openSet = new List<Node>();

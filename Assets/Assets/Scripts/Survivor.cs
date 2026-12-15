@@ -33,6 +33,24 @@ public class Survivor : MonoBehaviour
     public float fleeMemory = 3f;
     float lastSawAlienTime = -100f;
 
+    //Hiding
+    [Header("Hiding")]
+    public Transform[] hidingSpots;
+    public bool isHidden;
+
+    //Danger
+    public float dangerRadius = 4f;
+    Transform currentSpot;
+
+    //Hide timer
+    float hideTime;
+
+    //Safe distance from alien
+    public float safeDistance = 12f;
+
+    //Tracker
+    public float trackerRange = 6f;
+
     //Start
     void Start()
     {
@@ -41,13 +59,16 @@ public class Survivor : MonoBehaviour
 
         //build the tree
         root = new Selector(
-    new Sequence
-    (
+    new Sequence(
+        new Condition(() => isHidden),
+        new ActionNode(StayHidden)
+    ),
+    new Sequence(
         new Condition(AlienIsThreat),
-        new ActionNode(Flee)
+        new ActionNode(TakeCover)
     ),
     new ActionNode(GoToKeycard)
-    );
+);
 
     }
 
@@ -63,6 +84,8 @@ public class Survivor : MonoBehaviour
     //Actions
     NodeState GoToKeycard()
     {
+        currentSpot = null;
+
         bool arrived = MoveTo(keycard.position, walkSpeed);
 
         if (arrived) return NodeState.Success;
@@ -82,10 +105,8 @@ public class Survivor : MonoBehaviour
 
         List<Node> path = pathfinding.FindPath(transform.position, target);
 
-        if (path == null || path.Count == 0)
-        {
-            return false;
-        }
+        if (path == null) return false;      // no route at all
+        if (path.Count == 0) return true;    // already on the closest reachable square
 
         Vector3 nextStep = path[0].worldPosition;
 
@@ -134,7 +155,7 @@ public class Survivor : MonoBehaviour
         {
             return false;
         }
-        if (Physics.Linecast(transform.position, alien.position, out RaycastHit hit))
+        if (Physics.Linecast(transform.position, alien.position, out RaycastHit hit, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             if (hit.transform != alien)
             {
@@ -171,12 +192,124 @@ public class Survivor : MonoBehaviour
 
     bool AlienIsThreat()
     {
-        if (CanSeeAlien())
+        //if canseealien or within tracker range
+        if (CanSeeAlien() || TrackerPing())
         {
             lastSawAlienTime = Time.time;
         }
 
         //memory
         return Time.time - lastSawAlienTime < fleeMemory;
+    }
+
+    bool PathPassesNear(List<Node> path, Vector3 dangerPos, float radius)
+    {
+        float myDistance = Vector3.Distance(transform.position, dangerPos);
+
+        foreach (Node n in path)
+        {
+            float nodeDistance = Vector3.Distance(n.worldPosition, dangerPos);
+            //dangerous only if it's near the alien AND takes player closer than it already is
+            if (nodeDistance < radius && nodeDistance < myDistance) return true;
+        }
+        return false;
+    }
+
+    Transform PickHidingSpot()
+    {
+        Transform best = null;
+        float bestScore = -1f;
+
+        foreach (Transform spot in hidingSpots)
+        {
+            List<Node> path = pathfinding.FindPath(transform.position, spot.position);
+            //can't reach it
+            if (path == null) continue;
+            //runs past the alien
+            if (PathPassesNear(path, alien.position, dangerRadius)) continue;
+
+            //further from the alien = better
+            float score = Vector3.Distance(spot.position, alien.position);
+
+            //bestScore
+            if (score > bestScore)
+            {
+                bestScore = score;
+                best = spot;
+            }
+        }
+        //null if no spot was safe
+        return best;
+    }
+
+    NodeState TakeCover()
+    {
+        //pick a spot once
+        if (currentSpot == null)
+        {
+            currentSpot = PickHidingSpot();
+
+            if (currentSpot == null) Debug.Log("No safe hiding spot, fleeing instead");
+            else Debug.Log("Hiding at: " + currentSpot.name);
+        }
+
+        //fallback to flee
+        if (currentSpot == null)
+        {
+            return Flee();
+        }
+
+        bool arrived = MoveTo(currentSpot.position, runSpeed);
+        playerMove.noiseRadius = playerMove.runNoise;
+
+        if (arrived)
+        {
+            isHidden = true;
+            playerMove.noiseRadius = 0f;
+            //hidden timer
+            hideTime = Random.Range(3f, 7f);
+            //success
+            return NodeState.Success;
+        }
+        return NodeState.Running;
+    }
+
+    NodeState StayHidden()
+    {
+        //hiding is silent
+        playerMove.noiseRadius = 0f;
+
+        float alienDistance = Vector3.Distance(transform.position, alien.position);
+
+        //only start the countdown once the alien is far enough away
+        if (alienDistance > safeDistance)
+        {
+            hideTime -= Time.deltaTime;
+        }
+
+        if (hideTime <= 0f)
+        {
+            // come out
+            isHidden = false;
+            // pick a fresh spot next time
+            currentSpot = null;
+            return NodeState.Success;
+        }
+        // keep hidin
+        return NodeState.Running;
+    }
+
+    bool TrackerPing()
+    {
+        // me and the alien
+        float distance = Vector3.Distance(transform.position, alien.position);   
+        return distance <= trackerRange;
+    }
+
+    //Debug
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, trackerRange);
     }
 }
