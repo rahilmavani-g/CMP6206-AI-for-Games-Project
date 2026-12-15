@@ -131,6 +131,32 @@ public class NavGrid : MonoBehaviour
         }
         return neighbours;
     }
+
+    public Node ClosestWalkableNode(Node start)
+    {
+        if (start.walkable) return start;
+
+        Queue<Node> queue = new Queue<Node>();
+        HashSet<Node> visited = new HashSet<Node>();
+        queue.Enqueue(start);
+        visited.Add(start);
+
+        while (queue.Count > 0)
+        {
+            Node current = queue.Dequeue();
+            if (current.walkable) return current;
+
+            foreach (Node n in GetNeighbours(current))
+            {
+                if (!visited.Contains(n))
+                {
+                    visited.Add(n);
+                    queue.Enqueue(n);
+                }
+            }
+        }
+        return null;
+    }
 }
 
 

@@ -208,10 +208,10 @@ public class AlienChase : MonoBehaviour
 
         List<Node> path = pathfinding.FindPath(transform.position, target);
 
-        if (path == null || path.Count == 0)
-        {
-            return false;
-        }
+        // no route at all
+        if (path == null) return false;
+        // already on the closest reachable square
+        if (path.Count == 0) return true;
 
         Vector3 nextStep = path[0].worldPosition;
 

@@ -105,10 +105,8 @@ public class Survivor : MonoBehaviour
 
         List<Node> path = pathfinding.FindPath(transform.position, target);
 
-        if (path == null || path.Count == 0)
-        {
-            return false;
-        }
+        if (path == null) return false;      // no route at all
+        if (path.Count == 0) return true;    // already on the closest reachable square
 
         Vector3 nextStep = path[0].worldPosition;
 
