@@ -43,6 +43,9 @@ public class AlienChase : MonoBehaviour
     bool canHear;
     Vector3 lastHeardPosition;
 
+    //ref to survivor
+    public Survivor survivor;
+
     //Hearing vars
     AlienState previousState;
     public float investigateSpeed = 3f;
@@ -242,6 +245,8 @@ public class AlienChase : MonoBehaviour
     //Adding distance, angle and raycast as if conditions
     bool CanSeePlayer()
     {
+        if (survivor.isHidden) return false;
+
         Vector3 toPlayer = player.position - transform.position;
         toPlayer.y = 0;
         float distance = toPlayer.magnitude;
@@ -271,6 +276,8 @@ public class AlienChase : MonoBehaviour
 
     bool CanHearPlayer()
     {
+        if (survivor.isHidden) return false;
+
         Vector3 toPlayer = player.position - transform.position;
         toPlayer.y = 0;
         float distance = toPlayer.magnitude;
