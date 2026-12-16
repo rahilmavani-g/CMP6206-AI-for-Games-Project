@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Survivor : MonoBehaviour
@@ -7,9 +8,22 @@ public class Survivor : MonoBehaviour
     public bool aiControlled = true;
 
     [Header("References")]
-    public Transform keycard;
+    //public Transform keycard;
     public Pathfinding pathfinding;
     public LayerMask wallMask;
+
+    [Header("Keys")]
+    public KeySpawner keySpawner;
+    //Memory of keys
+    List<Transform> knownKeys = new List<Transform>();
+    int keysCollected = 0;
+
+    [Header("Explore")]
+    public Transform[] explorePoints;
+    List<Transform> visited = new List<Transform>();
+    Transform currentExplore;
+    float lookTimer;
+    public float turnSpeed = 120f;
 
     [Header("Movement")]
     public float walkSpeed = 3f;
@@ -59,15 +73,10 @@ public class Survivor : MonoBehaviour
 
         //build the tree
         root = new Selector(
-    new Sequence(
-        new Condition(() => isHidden),
-        new ActionNode(StayHidden)
-    ),
-    new Sequence(
-        new Condition(AlienIsThreat),
-        new ActionNode(TakeCover)
-    ),
-    new ActionNode(GoToKeycard)
+    new Sequence(new Condition(() => isHidden), new ActionNode(StayHidden)),
+    new Sequence(new Condition(AlienIsThreat), new ActionNode(TakeCover)),
+    new Sequence(new Condition(KnowsAKey), new ActionNode(GoToKnownKey)),
+    new ActionNode(Explore)
 );
 
     }
@@ -77,19 +86,129 @@ public class Survivor : MonoBehaviour
     {
         //Human player
         if (!aiControlled) return;
+        SpotKeys();
         //run the behaviour tree once
         root.Tick();
     }
 
     //Actions
-    NodeState GoToKeycard()
+    void SpotKeys()
+    {
+        foreach (Transform key in keySpawner.keys)
+        {
+            //already collected
+            if (key == null) continue;
+            //already remembered
+            if (knownKeys.Contains(key)) continue;
+            if (CanSee(key)) knownKeys.Add(key);
+        }
+    }
+
+    bool KnowsAKey()
+    {
+        return knownKeys.Count > 0;
+    }
+
+    NodeState GoToKnownKey()
     {
         currentSpot = null;
 
-        bool arrived = MoveTo(keycard.position, walkSpeed);
+        //find the nearest key player knows about
+        Transform nearest = null;
+        float nearestDist = Mathf.Infinity;
+        foreach (Transform key in knownKeys)
+        {
+            float d = Vector3.Distance(transform.position, key.position);
+            if (d < nearestDist)
+            {
+                nearestDist = d;
+                nearest = key;
+            }
+        }
 
-        if (arrived) return NodeState.Success;
+        bool arrived = MoveTo(nearest.position, walkSpeed);
+        if (arrived)
+        {
+            CollectKey(nearest);
+            return NodeState.Success;
+        }
         return NodeState.Running;
+    }
+
+    void CollectKey(Transform key)
+    {
+        keysCollected++;
+        knownKeys.Remove(key);
+        Destroy(key.gameObject);
+        Debug.Log("Keys: " + keysCollected + "/" + keySpawner.keyCount);
+    }
+
+    //human controlled collider mode
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Key")) CollectKey(other.transform);
+    }
+
+    NodeState Explore()
+    {
+        currentSpot = null;
+
+        //choose the next room
+        if (currentExplore == null)
+        {
+            if (visited.Count == explorePoints.Length) visited.Clear();
+
+            currentExplore = RandomUnvisited();
+            //random scan time
+            lookTimer = Random.Range(2f, 4f);
+        }
+
+        bool arrived = MoveTo(currentExplore.position, walkSpeed);
+        if (!arrived) return NodeState.Running;
+
+        //scan the room
+        transform.Rotate(0, turnSpeed * Time.deltaTime, 0);
+        lookTimer -= Time.deltaTime;
+
+        if (lookTimer <= 0f)
+        {
+            visited.Add(currentExplore);
+            currentExplore = null;
+            return NodeState.Success;
+        }
+        return NodeState.Running;
+    }
+
+    Transform RandomUnvisited()
+    {
+        //gather every room player hasnt been to yet
+        List<Transform> options = new List<Transform>();
+        foreach (Transform p in explorePoints)
+        {
+            if (!visited.Contains(p)) options.Add(p);
+        }
+
+        //pick one at random
+        int r = Random.Range(0, options.Count);
+        return options[r];
+    }
+
+    Transform NearestUnvisited()
+    {
+        Transform best = null;
+        float bestDist = Mathf.Infinity;
+
+        foreach (Transform p in explorePoints)
+        {
+            if (visited.Contains(p)) continue;
+            float d = Vector3.Distance(transform.position, p.position);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = p;
+            }
+        }
+        return best;
     }
 
     //Movement
@@ -105,8 +224,10 @@ public class Survivor : MonoBehaviour
 
         List<Node> path = pathfinding.FindPath(transform.position, target);
 
-        if (path == null) return false;      // no route at all
-        if (path.Count == 0) return true;    // already on the closest reachable square
+        //no route at all
+        if (path == null) return false;
+        //already on the closest reachable square
+        if (path.Count == 0) return true;
 
         Vector3 nextStep = path[0].worldPosition;
 
@@ -137,34 +258,21 @@ public class Survivor : MonoBehaviour
         return false;
     }
 
-    bool CanSeeAlien()
+    bool CanSee(Transform target)
     {
-        Vector3 toPlayer = alien.position - transform.position;
-        toPlayer.y = 0;
-        float distance = toPlayer.magnitude;
+        Vector3 toTarget = target.position - transform.position;
+        toTarget.y = 0;
 
-        float angletoPlayer = Vector3.Angle(transform.forward, toPlayer);
-        //Debug.Log("Angle : " + angletoPlayer);
+        if (toTarget.magnitude > viewDistance) return false;
+        if (Vector3.Angle(transform.forward, toTarget) > viewAngle / 2f) return false;
 
-
-        if (distance > viewDistance)
-        {
-            return false;
-        }
-        if (angletoPlayer > viewAngle / 2f)
-        {
-            return false;
-        }
-        if (Physics.Linecast(transform.position, alien.position, out RaycastHit hit, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
-        {
-            if (hit.transform != alien)
-            {
-                return false;
-            }
-        }
+        //vision blocked if wall is in front
+        if (Physics.Linecast(transform.position, target.position, wallMask)) return false;
 
         return true;
     }
+
+    bool CanSeeAlien() { return CanSee(alien); }
 
     NodeState Flee()
     {
@@ -289,9 +397,9 @@ public class Survivor : MonoBehaviour
 
         if (hideTime <= 0f)
         {
-            // come out
+            //come out
             isHidden = false;
-            // pick a fresh spot next time
+            //pick a fresh spot next time
             currentSpot = null;
             return NodeState.Success;
         }

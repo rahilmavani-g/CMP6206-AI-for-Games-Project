@@ -88,12 +88,13 @@ public class AlienChase : MonoBehaviour
 
                 if (patrolArrived)
                 {
-                    patrolIndex++;
-                }
-
-                if (patrolIndex == patrolPoints.Length)
-                {
-                    patrolIndex = 0;
+                    //pick a random spot
+                    int next = patrolIndex;
+                    while (next == patrolIndex && patrolPoints.Length > 1)
+                    {
+                        next = Random.Range(0, patrolPoints.Length);
+                    }
+                    patrolIndex = next;
                 }
 
                 if (canSee)
@@ -263,12 +264,9 @@ public class AlienChase : MonoBehaviour
         {
             return false;
         }
-        if (Physics.Linecast(transform.position, player.position, out RaycastHit hit))
+        if (Physics.Linecast(transform.position, player.position, wallMask))
         {
-            if (!hit.transform.CompareTag("Player"))
-            {
-                return false;
-            }
+            return false;
         }
 
         return true;
