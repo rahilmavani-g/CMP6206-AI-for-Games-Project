@@ -52,6 +52,10 @@ public class AlienChase : MonoBehaviour
     public float investigateTime = 3f;
     float investigateTimer;
 
+    public float catchDistance = 2f;
+
+    Vector3 lastPos;
+
     private void Start()
     {
         lastKnownPosition = transform.position;
@@ -72,6 +76,14 @@ public class AlienChase : MonoBehaviour
         if (canHear)
         {
             lastHeardPosition = player.position;
+        }
+
+        //caught
+        Vector3 toSurvivor = player.position - transform.position;
+        toSurvivor.y = 0;
+        if (!survivor.isHidden && toSurvivor.magnitude < catchDistance)
+        {
+            RoundManager.instance.EndRound("Caught");
         }
 
         //if (canHear) Debug.Log("Alien heard something!");
@@ -116,6 +128,11 @@ public class AlienChase : MonoBehaviour
 
                 animator.SetBool("Searching", false);
 
+                if (!canSee && canHear)
+                {
+                    lastKnownPosition = lastHeardPosition;
+                }
+
                 bool arrived = MoveTo(lastKnownPosition, chaseSpeed);
 
                 if (arrived && !canSee)
@@ -157,9 +174,9 @@ public class AlienChase : MonoBehaviour
 
                 if (canHear && !canSee)
                 {
-                    previousState = state;
-                    investigateTimer = investigateTime;
-                    state = AlienState.Investigate;
+                    //noise == chase
+                    lastKnownPosition = lastHeardPosition;
+                    state = AlienState.Chase;
                 }
 
                 break;
@@ -190,11 +207,17 @@ public class AlienChase : MonoBehaviour
             {
                 state = AlienState.Chase;
             }
-            break;
+                break;
 
-            //Logs
-            //Debug.Log(state);
+                //Logs
+                //Debug.Log(state);
         }
+        if (state == AlienState.Chase)
+        {
+            float realSpeed = (transform.position - lastPos).magnitude / Time.deltaTime;
+            Debug.Log(state + " real speed: " + realSpeed.ToString("F1"));
+        }
+        lastPos = transform.position;
     }
 
     //Walk to target along the A* path (with raycast smoothing)

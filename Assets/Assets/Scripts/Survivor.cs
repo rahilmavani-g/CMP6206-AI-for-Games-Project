@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Survivor : MonoBehaviour
 {
@@ -65,6 +66,9 @@ public class Survivor : MonoBehaviour
     //Tracker
     public float trackerRange = 6f;
 
+    [Header("Exit")]
+    public Transform exit;
+
     //Start
     void Start()
     {
@@ -75,6 +79,7 @@ public class Survivor : MonoBehaviour
         root = new Selector(
     new Sequence(new Condition(() => isHidden), new ActionNode(StayHidden)),
     new Sequence(new Condition(AlienIsThreat), new ActionNode(TakeCover)),
+    new Sequence(new Condition(HasAllKeys), new ActionNode(GoToExit)),
     new Sequence(new Condition(KnowsAKey), new ActionNode(GoToKnownKey)),
     new ActionNode(Explore)
 );
@@ -412,6 +417,24 @@ public class Survivor : MonoBehaviour
         // me and the alien
         float distance = Vector3.Distance(transform.position, alien.position);   
         return distance <= trackerRange;
+    }
+
+    bool HasAllKeys()
+    {
+        return keysCollected >= keySpawner.keys.Count;
+    }
+
+    //Exit
+    NodeState GoToExit()
+    {
+        currentSpot = null;
+        bool arrived = MoveTo(exit.position, walkSpeed);
+        if (arrived)
+        {
+            RoundManager.instance.EndRound("Escaped");
+            return NodeState.Success;
+        }
+        return NodeState.Running;
     }
 
     //Debug
