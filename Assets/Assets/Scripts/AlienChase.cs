@@ -52,6 +52,10 @@ public class AlienChase : MonoBehaviour
     public float investigateTime = 3f;
     float investigateTimer;
 
+    public float catchDistance = 2f;
+
+    Vector3 lastPos;
+
     private void Start()
     {
         lastKnownPosition = transform.position;
@@ -74,6 +78,14 @@ public class AlienChase : MonoBehaviour
             lastHeardPosition = player.position;
         }
 
+        //caught
+        Vector3 toSurvivor = player.position - transform.position;
+        toSurvivor.y = 0;
+        if (!survivor.isHidden && toSurvivor.magnitude < catchDistance)
+        {
+            RoundManager.instance.EndRound("Caught");
+        }
+
         //if (canHear) Debug.Log("Alien heard something!");
 
         switch (state)
@@ -88,12 +100,13 @@ public class AlienChase : MonoBehaviour
 
                 if (patrolArrived)
                 {
-                    patrolIndex++;
-                }
-
-                if (patrolIndex == patrolPoints.Length)
-                {
-                    patrolIndex = 0;
+                    //pick a random spot
+                    int next = patrolIndex;
+                    while (next == patrolIndex && patrolPoints.Length > 1)
+                    {
+                        next = Random.Range(0, patrolPoints.Length);
+                    }
+                    patrolIndex = next;
                 }
 
                 if (canSee)
@@ -114,6 +127,11 @@ public class AlienChase : MonoBehaviour
             case AlienState.Chase:
 
                 animator.SetBool("Searching", false);
+
+                if (!canSee && canHear)
+                {
+                    lastKnownPosition = lastHeardPosition;
+                }
 
                 bool arrived = MoveTo(lastKnownPosition, chaseSpeed);
 
@@ -156,9 +174,9 @@ public class AlienChase : MonoBehaviour
 
                 if (canHear && !canSee)
                 {
-                    previousState = state;
-                    investigateTimer = investigateTime;
-                    state = AlienState.Investigate;
+                    //noise == chase
+                    lastKnownPosition = lastHeardPosition;
+                    state = AlienState.Chase;
                 }
 
                 break;
@@ -189,11 +207,17 @@ public class AlienChase : MonoBehaviour
             {
                 state = AlienState.Chase;
             }
-            break;
+                break;
 
-            //Logs
-            //Debug.Log(state);
+                //Logs
+                //Debug.Log(state);
         }
+        if (state == AlienState.Chase)
+        {
+            float realSpeed = (transform.position - lastPos).magnitude / Time.deltaTime;
+            Debug.Log(state + " real speed: " + realSpeed.ToString("F1"));
+        }
+        lastPos = transform.position;
     }
 
     //Walk to target along the A* path (with raycast smoothing)
@@ -263,12 +287,9 @@ public class AlienChase : MonoBehaviour
         {
             return false;
         }
-        if (Physics.Linecast(transform.position, player.position, out RaycastHit hit))
+        if (Physics.Linecast(transform.position, player.position, wallMask))
         {
-            if (!hit.transform.CompareTag("Player"))
-            {
-                return false;
-            }
+            return false;
         }
 
         return true;
