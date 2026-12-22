@@ -71,12 +71,11 @@ public class AlienChase : MonoBehaviour
             lastKnownPosition = player.position;
         }
 
-        canHear = CanHearPlayer();
+        bool heardPlayer = CanHearPlayer();
+        if (heardPlayer) lastHeardPosition = player.position;
 
-        if (canHear)
-        {
-            lastHeardPosition = player.position;
-        }
+        canHear = heardPlayer || heardNoise;
+        heardNoise = false;
 
         //caught
         Vector3 toSurvivor = player.position - transform.position;
@@ -308,6 +307,21 @@ public class AlienChase : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    //Swarm
+    bool heardNoise;
+
+    public void HearNoise(Vector3 pos, float loudness)
+    {
+        float d = Vector3.Distance(transform.position, pos);
+        if (d <= loudness)
+        {
+            heardNoise = true;
+            lastHeardPosition = pos;
+            //log
+            Debug.Log("Alien heard the swarm!");
+        }
     }
 
     //Drawing gizmos

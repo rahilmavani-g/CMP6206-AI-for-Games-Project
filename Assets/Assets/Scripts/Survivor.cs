@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Survivor : MonoBehaviour
 {
@@ -69,6 +67,9 @@ public class Survivor : MonoBehaviour
     [Header("Exit")]
     public Transform exit;
 
+    [Header("Swarm")]
+    public float swarmAvoidRadius = 5f;
+
     //Start
     void Start()
     {
@@ -131,6 +132,13 @@ public class Survivor : MonoBehaviour
             }
         }
 
+        //swarm between player and the key
+        if (SwarmInTheWay(nearest.position))
+        {
+            playerMove.noiseRadius = 0f;
+            return NodeState.Running;
+        }
+
         bool arrived = MoveTo(nearest.position, walkSpeed);
         if (arrived)
         {
@@ -166,6 +174,14 @@ public class Survivor : MonoBehaviour
             currentExplore = RandomUnvisited();
             //random scan time
             lookTimer = Random.Range(2f, 4f);
+        }
+
+        //if this, then choose another room
+        if (SwarmInTheWay(currentExplore.position))
+        {
+            visited.Add(currentExplore);
+            currentExplore = null;
+            return NodeState.Running;
         }
 
         bool arrived = MoveTo(currentExplore.position, walkSpeed);
@@ -410,6 +426,38 @@ public class Survivor : MonoBehaviour
         }
         // keep hidin
         return NodeState.Running;
+    }
+
+    //sensing boids
+    bool SeeSwarm(out Vector3 centre)
+    {
+        centre = Vector3.zero;
+        int seen = 0;
+
+        foreach (Boid b in Boid.all)
+        {
+            if (CanSee(b.transform))
+            {
+                centre += b.transform.position;
+                seen++;
+            }
+        }
+        //can't see any, so there's nothing to avoid
+        if (seen == 0) return false;
+        //avg
+        centre /= seen;
+        return true;
+    }
+
+    //is swarm in way
+    bool SwarmInTheWay(Vector3 target)
+    {
+        if (!SeeSwarm(out Vector3 swarmCentre)) return false;
+
+        List<Node> path = pathfinding.FindPath(transform.position, target);
+        if (path == null) return false;
+
+        return PathPassesNear(path, swarmCentre, swarmAvoidRadius);
     }
 
     bool TrackerPing()
