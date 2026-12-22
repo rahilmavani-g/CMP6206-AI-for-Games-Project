@@ -20,6 +20,8 @@ public class PlayerMove : MonoBehaviour
         //Human/Ai toggle
         if (GetComponent<Survivor>().aiControlled) return;
 
+        if (GetComponent<Survivor>().isHidden) return;
+
         Vector3 input = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
 
         float currentSpeed = walkSpeed;

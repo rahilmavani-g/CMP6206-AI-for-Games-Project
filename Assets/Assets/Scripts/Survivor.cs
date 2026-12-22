@@ -50,6 +50,7 @@ public class Survivor : MonoBehaviour
     [Header("Hiding")]
     public Transform[] hidingSpots;
     public bool isHidden;
+    public float hideRange = 2f;
 
     //Danger
     public float dangerRadius = 4f;
@@ -73,11 +74,15 @@ public class Survivor : MonoBehaviour
     [Header("Swarm")]
     public float swarmAvoidRadius = 5f;
 
+    //Body renderer
+    MeshRenderer bodyRenderer;
+
     //Start
     void Start()
     {
         cc = GetComponent<CharacterController>();
         playerMove = GetComponent<PlayerMove>();
+        bodyRenderer = GetComponent<MeshRenderer>();
 
         //build the tree
         root = new Selector(
@@ -94,7 +99,13 @@ public class Survivor : MonoBehaviour
     void Update()
     {
         //Human player
-        if (!aiControlled) return;
+        bodyRenderer.enabled = !isHidden;
+
+        if (!aiControlled)
+        {
+            HumanHide();
+            return;
+        }
         SpotKeys();
         //run the behaviour tree once
         root.Tick();
@@ -440,6 +451,32 @@ public class Survivor : MonoBehaviour
         }
         // keep hidin
         return NodeState.Running;
+    }
+
+    //Hiding
+    void HumanHide()
+    {
+        if (!Input.GetKeyDown(KeyCode.E)) return;
+
+        //already hidden? come out
+        if (isHidden)
+        {
+            isHidden = false;
+            return;
+        }
+
+        //close enough to a locker? get in
+        foreach (Transform spot in hidingSpots)
+        {
+            Vector3 toSpot = spot.position - transform.position;
+            toSpot.y = 0;
+            if (toSpot.magnitude < hideRange)
+            {
+                isHidden = true;
+                playerMove.noiseRadius = 0f;
+                return;
+            }
+        }
     }
 
     //sensing boids

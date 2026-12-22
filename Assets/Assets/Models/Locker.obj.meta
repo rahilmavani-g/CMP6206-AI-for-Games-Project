@@ -1,0 +1,236 @@
+fileFormatVersion: 2
+guid: b7afa75ac4bbdd846b8532bdebbc9acb
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Locker_polySurface4polySurface1pCube1group1_group1Mat
+    second: {fileID: 2100000, guid: c881c04ba36499a42b0265667bff84a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube10Mat
+    second: {fileID: 2100000, guid: 2fc04bcbe6ad9b6489ee00ae17e06923, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube11Mat
+    second: {fileID: 2100000, guid: a157b13d3d7e45c438c1e0f8fde00605, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube2Mat
+    second: {fileID: 2100000, guid: 9c75e17b2092923439a97df337d439ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube3Mat
+    second: {fileID: 2100000, guid: b1190a899014c47419a811172e869fea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube4Mat
+    second: {fileID: 2100000, guid: c39737c635412114d8bead15830ae01d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube5Mat
+    second: {fileID: 2100000, guid: 70b18234a49f424429b0e3e451aebe1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube6Mat
+    second: {fileID: 2100000, guid: 66965021002333b43b64c439122020c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube7Mat
+    second: {fileID: 2100000, guid: a89491163b1aeb24c96e1a44a87caf8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube8Mat
+    second: {fileID: 2100000, guid: 0ed8870ac8e5cf24ab0410a01b0fbab4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCube9Mat
+    second: {fileID: 2100000, guid: 6236d2ac159d9584fb8d910c03376796, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCylinder1Mat
+    second: {fileID: 2100000, guid: b9c9fec250db2e8449eb34b3774a6da6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCylinder2Mat
+    second: {fileID: 2100000, guid: 8696f15d12f7d8740a4b693309a34f9a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCylinder3Mat
+    second: {fileID: 2100000, guid: e68dbf772ef2f5d488293ddd78486411, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1pCylinder4Mat
+    second: {fileID: 2100000, guid: e152416f7537cbe4ab0082e10beebb59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface8polySurface10Mat
+    second: {fileID: 2100000, guid: 4854079ecb928a246b1f2e168d6ef0ef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface8polySurface11Mat
+    second: {fileID: 2100000, guid: 248415d0e25f5404a9cc1eb3d3747597, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface8polySurface12Mat
+    second: {fileID: 2100000, guid: a31ed0c23cbb9754283e14b5a3657e95, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface8polySurface13Mat
+    second: {fileID: 2100000, guid: dc3f0298868aab34fbb896e4a5bb3a55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface8polySurface14Mat
+    second: {fileID: 2100000, guid: 76b89992154050c4b9b54f0fb70dabdc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface8polySurface15Mat
+    second: {fileID: 2100000, guid: e2e682a42d65ae64a99b8ed4dbab4d00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface8polySurface16Mat
+    second: {fileID: 2100000, guid: 6b9666f835a45594ab9fa604c1582a9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface8polySurface17Mat
+    second: {fileID: 2100000, guid: b030224274d8c424096cf968748326d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_group1polySurface9polySurface8Mat
+    second: {fileID: 2100000, guid: 098c2586ec19e0c439ddd06eed77ac25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: group1_Locker_pCube1group1polySurface3Mat
+    second: {fileID: 2100000, guid: 14b390195a0176e48a8c8de31b4af0ba, type: 2}
+  materials:
+    materialImportMode: 0
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 0
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
