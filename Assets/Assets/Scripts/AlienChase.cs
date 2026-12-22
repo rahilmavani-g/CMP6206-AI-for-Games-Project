@@ -18,6 +18,9 @@ public class AlienChase : MonoBehaviour
     public float viewAngle = 90.0f;
     bool canSee;
 
+    //State label
+    public string StateName { get { return state.ToString(); } }
+
     //search timer
     float searchTimer;
     public float searchTime = 4f;
@@ -53,8 +56,6 @@ public class AlienChase : MonoBehaviour
     float investigateTimer;
 
     public float catchDistance = 2f;
-
-    Vector3 lastPos;
 
     private void Start()
     {
@@ -211,12 +212,6 @@ public class AlienChase : MonoBehaviour
                 //Logs
                 //Debug.Log(state);
         }
-        if (state == AlienState.Chase)
-        {
-            float realSpeed = (transform.position - lastPos).magnitude / Time.deltaTime;
-            Debug.Log(state + " real speed: " + realSpeed.ToString("F1"));
-        }
-        lastPos = transform.position;
     }
 
     //Walk to target along the A* path (with raycast smoothing)
@@ -319,8 +314,6 @@ public class AlienChase : MonoBehaviour
         {
             heardNoise = true;
             lastHeardPosition = pos;
-            //log
-            Debug.Log("Alien heard the swarm!");
         }
     }
 

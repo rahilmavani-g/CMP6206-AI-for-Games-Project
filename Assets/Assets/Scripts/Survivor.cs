@@ -58,6 +58,9 @@ public class Survivor : MonoBehaviour
     //Hide timer
     float hideTime;
 
+    //State Label
+    [HideInInspector] public string currentAction = "";
+
     //Safe distance from alien
     public float safeDistance = 12f;
 
@@ -117,6 +120,8 @@ public class Survivor : MonoBehaviour
 
     NodeState GoToKnownKey()
     {
+        currentAction = "Get Key";
+
         currentSpot = null;
 
         //find the nearest key player knows about
@@ -135,6 +140,7 @@ public class Survivor : MonoBehaviour
         //swarm between player and the key
         if (SwarmInTheWay(nearest.position))
         {
+            currentAction = "Wait For Swarm";
             playerMove.noiseRadius = 0f;
             return NodeState.Running;
         }
@@ -164,6 +170,8 @@ public class Survivor : MonoBehaviour
 
     NodeState Explore()
     {
+        currentAction = "Explore";
+
         currentSpot = null;
 
         //choose the next room
@@ -297,6 +305,8 @@ public class Survivor : MonoBehaviour
 
     NodeState Flee()
     {
+        currentAction = "Flee";
+
         //player - alien
         Vector3 away = (transform.position - alien.position).normalized;
         away.y = 0;
@@ -373,6 +383,8 @@ public class Survivor : MonoBehaviour
 
     NodeState TakeCover()
     {
+        currentAction = "Take Cover";
+
         //pick a spot once
         if (currentSpot == null)
         {
@@ -405,6 +417,8 @@ public class Survivor : MonoBehaviour
 
     NodeState StayHidden()
     {
+        currentAction = "Hidden";
+
         //hiding is silent
         playerMove.noiseRadius = 0f;
 
@@ -475,6 +489,8 @@ public class Survivor : MonoBehaviour
     //Exit
     NodeState GoToExit()
     {
+        currentAction = "Go To Exit";
+
         currentSpot = null;
         bool arrived = MoveTo(exit.position, walkSpeed);
         if (arrived)

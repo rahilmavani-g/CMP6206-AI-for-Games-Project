@@ -76,7 +76,7 @@ public class Boid : MonoBehaviour
             }
         }
 
-        //2. turn the totals into steering
+        //turn the totals into steering
         Vector3 steer = Vector3.zero;
         if (count > 0)
         {
@@ -100,7 +100,7 @@ public class Boid : MonoBehaviour
 
         //if survivor too close then scatter
         float currentSpeed = speed;
-        if (Vector3.Distance(transform.position, survivor.position) < fleeRadius)
+        if (!alien.survivor.isHidden && Vector3.Distance(transform.position, survivor.position) < fleeRadius)
         {
             //me - survivor
             Vector3 away = transform.position - survivor.position;
