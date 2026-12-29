@@ -1936,7 +1936,7 @@ MonoBehaviour:
   - {fileID: 955815899}
   - {fileID: 1801424593}
   - {fileID: 390128119}
-  keyCount: 1
+  keyCount: 3
   keys: []
 --- !u!4 &290681083
 Transform:
@@ -10439,9 +10439,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
   walkSpeed: 5
   runSpeed: 9
-  walkNoise: 5
-  runNoise: 10
-  noiseRadius: 0
+  walkNoise: 6
+  runNoise: 12
+  noiseRadius: 7
 --- !u!114 &1656256306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10477,7 +10477,7 @@ MonoBehaviour:
   alien: {fileID: 830589601}
   viewDistance: 12
   viewAngle: 120
-  runSpeed: 9
+  runSpeed: 8
   fleeDistance: 8
   fleeMemory: 3
   hidingSpots:
@@ -10493,8 +10493,8 @@ MonoBehaviour:
   hideRange: 2
   dangerRadius: 4
   currentAction: 
-  safeDistance: 12
-  trackerRange: 8
+  safeDistance: 9
+  trackerRange: 6
   exit: {fileID: 91796546}
   swarmAvoidRadius: 5
   model: {fileID: 643311355}

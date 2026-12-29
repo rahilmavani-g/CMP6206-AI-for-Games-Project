@@ -88,7 +88,7 @@ public class Survivor : MonoBehaviour
         //build the tree
         root = new Selector(
     new Sequence(new Condition(() => isHidden), new ActionNode(StayHidden)),
-    new Sequence(new Condition(AlienIsThreat), new ActionNode(TakeCover)),
+    new Sequence(new Condition(NeedsCover), new ActionNode(TakeCover)),
     new Sequence(new Condition(HasAllKeys), new ActionNode(GoToExit)),
     new Sequence(new Condition(KnowsAKey), new ActionNode(GoToKnownKey)),
     new ActionNode(Explore)
@@ -369,7 +369,7 @@ public class Survivor : MonoBehaviour
     Transform PickHidingSpot()
     {
         Transform best = null;
-        float bestScore = -1f;
+        float bestScore = Mathf.NegativeInfinity;
 
         foreach (Transform spot in hidingSpots)
         {
@@ -380,7 +380,7 @@ public class Survivor : MonoBehaviour
             if (PathPassesNear(path, alien.position, dangerRadius)) continue;
 
             //further from the alien = better
-            float score = Vector3.Distance(spot.position, alien.position);
+            float score = Vector3.Distance(spot.position, alien.position) - path.Count;
 
             //bestScore
             if (score > bestScore)
@@ -436,8 +436,13 @@ public class Survivor : MonoBehaviour
 
         float alienDistance = Vector3.Distance(transform.position, alien.position);
 
-        //only start the countdown once the alien is far enough away
-        if (alienDistance > safeDistance)
+        bool clearView = !Physics.Linecast(transform.position, alien.position, wallMask);
+
+        if (alienDistance < safeDistance || clearView)
+        {
+            hideTime = Random.Range(3f, 7f);
+        }
+        else
         {
             hideTime -= Time.deltaTime;
         }
@@ -537,6 +542,12 @@ public class Survivor : MonoBehaviour
             return NodeState.Success;
         }
         return NodeState.Running;
+    }
+
+    bool NeedsCover()
+    {
+        //alr going to the locker
+        return AlienIsThreat() || currentSpot != null;
     }
 
     //Debug
