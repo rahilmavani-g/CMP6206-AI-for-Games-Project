@@ -74,15 +74,16 @@ public class Survivor : MonoBehaviour
     [Header("Swarm")]
     public float swarmAvoidRadius = 5f;
 
-    //Body renderer
-    MeshRenderer bodyRenderer;
+    //Body renderer (model imported)
+    public GameObject model;
+    Renderer[] bodyRenderers;
 
     //Start
     void Start()
     {
         cc = GetComponent<CharacterController>();
         playerMove = GetComponent<PlayerMove>();
-        bodyRenderer = GetComponent<MeshRenderer>();
+        bodyRenderers = model.GetComponentsInChildren<Renderer>();
 
         //build the tree
         root = new Selector(
@@ -98,8 +99,8 @@ public class Survivor : MonoBehaviour
     //Update
     void Update()
     {
-        //Human player
-        bodyRenderer.enabled = !isHidden;
+        //Human model player
+        foreach (Renderer r in bodyRenderers) r.enabled = !isHidden;
 
         if (!aiControlled)
         {
