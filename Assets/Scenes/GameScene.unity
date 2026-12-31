@@ -917,6 +917,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b7afa75ac4bbdd846b8532bdebbc9acb, type: 3}
   m_PrefabInstance: {fileID: 584659918}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &136198997
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 136198999}
+  - component: {fileID: 136198998}
+  m_Layer: 0
+  m_Name: Searchbenchmark
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &136198998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136198997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64da9df1c14564143b77570886ba0f22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SearchBenchmark
+  grid: {fileID: 294845887}
+  points:
+  - {fileID: 512986004}
+  - {fileID: 240757763}
+  - {fileID: 1983277706}
+  - {fileID: 1594059349}
+  - {fileID: 1782537399}
+  - {fileID: 116379411}
+  - {fileID: 52774699}
+  - {fileID: 2035915272}
+  - {fileID: 1556483911}
+  repeats: 10
+--- !u!4 &136198999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136198997}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.42348, y: 0, z: -1.61121}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &149178766 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 468728, guid: 5aa75d848cb3e42be95b2af923989d17, type: 3}
@@ -1936,7 +1992,7 @@ MonoBehaviour:
   - {fileID: 955815899}
   - {fileID: 1801424593}
   - {fileID: 390128119}
-  keyCount: 3
+  keyCount: 2
   keys: []
 --- !u!4 &290681083
 Transform:
@@ -4844,7 +4900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AlienChase
   player: {fileID: 1656256304}
   patrolSpeed: 4
-  chaseSpeed: 7
+  chaseSpeed: 6
   stopDistance: 1.5
   viewDistance: 13
   viewAngle: 90
@@ -4865,6 +4921,7 @@ MonoBehaviour:
   investigateSpeed: 5
   investigateTime: 3
   catchDistance: 2
+  witnessTime: 1
 --- !u!1 &831250192 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100002, guid: e3e0b82ae5674414297f51b15d993235, type: 3}
@@ -10477,7 +10534,7 @@ MonoBehaviour:
   alien: {fileID: 830589601}
   viewDistance: 12
   viewAngle: 120
-  runSpeed: 8
+  runSpeed: 9
   fleeDistance: 8
   fleeMemory: 3
   hidingSpots:
@@ -10491,10 +10548,11 @@ MonoBehaviour:
   - {fileID: 1975124426}
   isHidden: 0
   hideRange: 2
-  dangerRadius: 4
+  alienViewDistance: 13
+  dangerRadius: 6
   currentAction: 
-  safeDistance: 9
-  trackerRange: 6
+  safeDistance: 12
+  trackerRange: 8
   exit: {fileID: 91796546}
   swarmAvoidRadius: 5
   model: {fileID: 643311355}
@@ -13053,3 +13111,4 @@ SceneRoots:
   - {fileID: 1017555750}
   - {fileID: 1250926259}
   - {fileID: 1925597581}
+  - {fileID: 136198999}

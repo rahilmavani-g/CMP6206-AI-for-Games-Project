@@ -57,6 +57,12 @@ public class AlienChase : MonoBehaviour
 
     public float catchDistance = 2f;
 
+    [Header("Lockers")]
+    public float witnessTime = 0.25f;
+    float lastSeenTime = -100f;
+    bool wasHidden;
+    bool sawThemHide;
+
     private void Start()
     {
         lastKnownPosition = transform.position;
@@ -70,7 +76,20 @@ public class AlienChase : MonoBehaviour
         if (canSee)
         {
             lastKnownPosition = player.position;
+            lastSeenTime = Time.time;
         }
+
+        if (survivor.isHidden && !wasHidden)
+        {
+            sawThemHide = Time.time - lastSeenTime < witnessTime;
+            if (sawThemHide)
+            {
+                lastKnownPosition = player.position;
+                state = AlienState.Chase;
+            }
+        }
+        if (!survivor.isHidden) sawThemHide = false;
+        wasHidden = survivor.isHidden;
 
         bool heardPlayer = CanHearPlayer();
         if (heardPlayer) lastHeardPosition = player.position;
@@ -81,7 +100,9 @@ public class AlienChase : MonoBehaviour
         //caught
         Vector3 toSurvivor = player.position - transform.position;
         toSurvivor.y = 0;
-        if (!survivor.isHidden && toSurvivor.magnitude < catchDistance)
+        bool safeInLocker = survivor.isHidden && !sawThemHide;
+
+        if (!safeInLocker && toSurvivor.magnitude < catchDistance)
         {
             RoundManager.instance.EndRound("Caught");
         }

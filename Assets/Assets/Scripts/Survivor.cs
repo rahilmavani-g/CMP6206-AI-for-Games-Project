@@ -51,6 +51,7 @@ public class Survivor : MonoBehaviour
     public Transform[] hidingSpots;
     public bool isHidden;
     public float hideRange = 2f;
+    public float alienViewDistance = 13f;
 
     //Danger
     public float dangerRadius = 4f;
@@ -379,6 +380,8 @@ public class Survivor : MonoBehaviour
             //runs past the alien
             if (PathPassesNear(path, alien.position, dangerRadius)) continue;
 
+            if (AlienCouldSee(spot.position)) continue;
+
             //further from the alien = better
             float score = Vector3.Distance(spot.position, alien.position) - path.Count;
 
@@ -417,6 +420,12 @@ public class Survivor : MonoBehaviour
 
         if (arrived)
         {
+            if (AlienCouldSee(transform.position))
+            {
+                currentSpot = null;
+                return NodeState.Running;
+            }
+
             isHidden = true;
             playerMove.noiseRadius = 0f;
             //hidden timer
@@ -504,6 +513,14 @@ public class Survivor : MonoBehaviour
         //avg
         centre /= seen;
         return true;
+    }
+
+    bool AlienCouldSee(Vector3 pos)
+    {
+        pos.y = alien.position.y;
+        if (Vector3.Distance(pos, alien.position) > alienViewDistance) return false;
+        //no wall between = it could
+        return !Physics.Linecast(pos, alien.position, wallMask);
     }
 
     //is swarm in way
