@@ -80,7 +80,7 @@ public class Condition : BTNode
     public override NodeState Tick()
     {
         //ask the question
-        if (check())          
+        if (check())
         {
             //yes
             return NodeState.Success;

@@ -537,7 +537,7 @@ public class Survivor : MonoBehaviour
     bool TrackerPing()
     {
         // me and the alien
-        float distance = Vector3.Distance(transform.position, alien.position);   
+        float distance = Vector3.Distance(transform.position, alien.position);
         return distance <= trackerRange;
     }
 

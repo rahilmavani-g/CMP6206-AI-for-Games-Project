@@ -47,7 +47,7 @@ public class NavGrid : MonoBehaviour
 
                 bool walkable = !Physics.CheckSphere(worldPoint, agentRadius, unwalkableMask);
 
-                grid[x,y] = new Node (walkable, worldPoint,x, y);
+                grid[x, y] = new Node(walkable, worldPoint, x, y);
             }
         }
     }

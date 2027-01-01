@@ -15,7 +15,7 @@ public class Pathfinding : MonoBehaviour
 
     float GetDistance(Node a, Node b)
     {
-        return Mathf.Sqrt(Mathf.Pow(a.gridX - b.gridX, 2) +  Mathf.Pow(a.gridY - b.gridY, 2));
+        return Mathf.Sqrt(Mathf.Pow(a.gridX - b.gridX, 2) + Mathf.Pow(a.gridY - b.gridY, 2));
     }
 
     void Update()
@@ -25,7 +25,7 @@ public class Pathfinding : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        if (path == null) return;   
+        if (path == null) return;
 
         Gizmos.color = Color.black;
 
@@ -71,7 +71,7 @@ public class Pathfinding : MonoBehaviour
             closedSet.Add(current);
 
             //if reached the goal then build the path and stop
-            if(current == targetNode)
+            if (current == targetNode)
             {
                 return RetracePath(startNode, targetNode);
             }
@@ -86,13 +86,13 @@ public class Pathfinding : MonoBehaviour
 
                 float newG = current.gCost + GetDistance(current, neighbour);
 
-                if(newG < neighbour.gCost || !openSet.Contains(neighbour))
+                if (newG < neighbour.gCost || !openSet.Contains(neighbour))
                 {
                     neighbour.gCost = newG;
-                    neighbour.hCost = GetDistance(neighbour,targetNode);
+                    neighbour.hCost = GetDistance(neighbour, targetNode);
                     neighbour.parent = current;
 
-                    if(!openSet.Contains(neighbour))
+                    if (!openSet.Contains(neighbour))
                     {
                         openSet.Add(neighbour);
                     }
@@ -107,14 +107,14 @@ public class Pathfinding : MonoBehaviour
         List<Node> path = new List<Node>();
         Node current = endNode;
         //walk backwards from the goal
-        while (current != startNode)     
+        while (current != startNode)
         {
             //following the parents
             path.Add(current);
-            current = current.parent;    
+            current = current.parent;
         }
         //flip it
-        path.Reverse();                   
+        path.Reverse();
         return path;
     }
 }
