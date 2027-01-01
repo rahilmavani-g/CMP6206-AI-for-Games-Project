@@ -201,33 +201,33 @@ public class AlienChase : MonoBehaviour
                 }
 
                 break;
-       
 
-        case AlienState.Investigate:
 
-            animator.SetBool("Searching", false);
-            animator.SetFloat("Speed", 1f);
+            case AlienState.Investigate:
 
-            bool reachedNoise = MoveTo(lastHeardPosition, investigateSpeed);
+                animator.SetBool("Searching", false);
+                animator.SetFloat("Speed", 1f);
 
-            if (reachedNoise)
-            {
-                // look around while the timer runs down
-                animator.SetFloat("Speed", 0f);
-                animator.SetBool("Searching", true);
-                transform.Rotate(0, 90f * Time.deltaTime, 0);
-                investigateTimer -= Time.deltaTime;
+                bool reachedNoise = MoveTo(lastHeardPosition, investigateSpeed);
 
-                if (investigateTimer <= 0)
+                if (reachedNoise)
                 {
-                    state = previousState;
-                }
-            }
+                    // look around while the timer runs down
+                    animator.SetFloat("Speed", 0f);
+                    animator.SetBool("Searching", true);
+                    transform.Rotate(0, 90f * Time.deltaTime, 0);
+                    investigateTimer -= Time.deltaTime;
 
-            if (canSee)
-            {
-                state = AlienState.Chase;
-            }
+                    if (investigateTimer <= 0)
+                    {
+                        state = previousState;
+                    }
+                }
+
+                if (canSee)
+                {
+                    state = AlienState.Chase;
+                }
                 break;
 
                 //Logs
@@ -260,8 +260,8 @@ public class AlienChase : MonoBehaviour
             Vector3 candidate = path[i].worldPosition;
             candidate.y = transform.position.y;
 
-            Vector3 toCandidate = candidate - transform.position;   
-            float dist = toCandidate.magnitude;                     
+            Vector3 toCandidate = candidate - transform.position;
+            float dist = toCandidate.magnitude;
 
             if (!Physics.SphereCast(transform.position, bodyRadius, toCandidate.normalized, out RaycastHit hit, dist, wallMask))
             {

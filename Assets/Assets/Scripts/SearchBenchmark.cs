@@ -60,7 +60,7 @@ public class SearchBenchmark : MonoBehaviour
 
         while (open.Count > 0)
         {
-            
+
             Node current = open[0];
             if (a != Algorithm.BFS)
                 foreach (Node n in open)
@@ -79,7 +79,7 @@ public class SearchBenchmark : MonoBehaviour
                 float newG = current.gCost + Distance(current, next);
                 bool inOpen = open.Contains(next);
 
-                
+
                 if (!inOpen || (a != Algorithm.BFS && newG < next.gCost))
                 {
                     next.gCost = newG;

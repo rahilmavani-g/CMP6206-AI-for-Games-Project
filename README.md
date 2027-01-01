@@ -96,7 +96,10 @@ I use a Kanban board (To Do / In Progress / Done). Dated images of the board are
 
 **Changes to the plan:** I dropped the dynamic doors and the Director. I took this decision based on how much time I had left before the project was due and prioritising testing, measurements and the video, since those would be worth more than an unfinished feature.
 
-**Quality assurance:** feature branches with pull requests. **TODO:** will add unit tests, `.editorconfig` and code reviews here once they are done.
+**Quality assurance:**
+- **Unit tests:** 6 EditMode tests (Unity Test Framework) covering the behaviour tree, A* and BFS. All pass.
+- **Linting:** an `.editorconfig` keeps the C# formatting consistent.
+- **Code reviews:** feature branches merged with pull requests. It is self-reviewed.
 
 ## 7. Testing and results
 All AI vs AI rounds below were run at Time Scale 2. An earlier test at Time Scale 10 was thrown away, because each frame covered so much time that the agents moved over a metre per frame.
@@ -251,7 +254,7 @@ No feedbacks were received.
 
 What I did about it:
 1. I added tables for the approaches and senses, and a diagram of the behaviour tree (section 2).
-2. **TODO:** will fill in once `.editorconfig` and the code reviews are done.
+2. I've formatted, reviewed and tested the code structure and all 6 tests passed in a new branch called "qa-tests" with pull request. (section 6).
 
 ## 10. References
 - Bevilacqua, F. (2013) *Finite-State Machines: Theory and Implementation*. Available at: https://code.tutsplus.com/finite-state-machines-theory-and-implementation--gamedev-11867t (Accessed: 20 October 2026).
