@@ -34,11 +34,20 @@ public class RoundManager : MonoBehaviour
         else timeouts++;
 
         float rate = (float)escapes / rounds * 100f;
+        lastResult = "Round " + rounds + ": " + result + "   |   Escaped " + escapes + ", Caught " + catches + ", Timeout " + timeouts + "   |   Escape rate " + rate.ToString("F0") + "%";
         Debug.Log("Round " + rounds + ": " + result + " after " + timer.ToString("F1") + "s | Escaped " + escapes +
                   ", Caught " + catches + ", Timeout " + timeouts + " | Escape rate " + rate.ToString("F0") + "%");
 
         //restart in 2sec
         Invoke(nameof(Restart), 2f);
+    }
+
+    public static string lastResult = "";
+
+    public static void ResetScores()
+    {
+        rounds = escapes = catches = timeouts = 0;
+        lastResult = "";
     }
 
     void Restart()

@@ -65,7 +65,13 @@ Unity 6 (3D, C#, URP) with the Unity `.gitignore` from https://github.com/github
 
 **Debug gizmos (Scene view):** alien view cone (yellow = can't see the survivor, red = can), grid (green = walkable, red = blocked), survivor noise (cyan), motion tracker (yellow circle) and A* path (black).
 
-**Windows Build:** Still need to do.
+**Windows build:** open the `bin` folder and run the `.exe`. Keep all the files in the folder together.
+
+| Key | Action |
+|---|---|
+| H | Switch between AI and human control |
+| 1 / 2 | Load Level 1 / Level 2 |
+| Esc | Quit |
 
 ## 5. Research
 In *Alien: Isolation* (Creative Assembly, 2014), a director always knows where the player is but only gives the alien hints. The alien has to find the player with its own senses, and retreats to the vents when a "menace" gauge peaks (Thompson, 2017). The real game uses a behaviour tree, which is why my second agent uses one: I can compare an FSM (alien) and a behaviour tree (survivor) in the same project.
